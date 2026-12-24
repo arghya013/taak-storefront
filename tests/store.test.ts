@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { getConfig } from "../lib/config";
 import { addDemoLine, demoCart, demoList, parseDemoLines, setDemoLine } from "../lib/demo";
-import { formatMoney, parseQuantity } from "../lib/format";
+import { formatMoney, parseQuantity, sized } from "../lib/format";
 import { CartError, listProducts, mutateCart, toCart, type RawCart } from "../lib/shopify";
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
@@ -17,22 +17,27 @@ const live = () => {
 };
 
 test("demo cart adds, merges, updates and totals", () => {
-  let lines = addDemoLine([], "demo-stoneware-mug-indigo", 2);
-  lines = addDemoLine(lines, "demo-stoneware-mug-indigo", 1);
+  let lines = addDemoLine([], "demo-enamel-mug-300-ml", 2);
+  lines = addDemoLine(lines, "demo-enamel-mug-300-ml", 1);
   expect(demoCart(lines)).toMatchObject({ quantity: 3, subtotal: { amount: "1260.00" } });
-  expect(setDemoLine(lines, "demo-stoneware-mug-indigo", 0)).toEqual([]);
-  expect(() => addDemoLine([], "demo-stoneware-mug-rice-white", 1)).toThrow("sold out");
+  expect(setDemoLine(lines, "demo-enamel-mug-300-ml", 0)).toEqual([]);
+  expect(() => addDemoLine([], "demo-enamel-mug-600-ml", 1)).toThrow("sold out");
 });
 
 test("tampered cart cookies are ignored", () => {
   expect(parseDemoLines("nonsense")).toEqual([]);
-  expect(parseDemoLines('[["fake",1],["demo-steel-tiffin-default",-5]]')).toEqual([]);
+  expect(parseDemoLines('[["fake",1],["demo-steel-canister-default",-5]]')).toEqual([]);
 });
 
 test("search and sort", () => {
-  expect(demoList({ query: "copper" }).products.map((p) => p.handle)).toEqual(["copper-bottle"]);
+  expect(demoList({ query: "copper" }).products.map((p) => p.handle)).toEqual(["copper-kettle"]);
   const prices = demoList({ sort: "price-asc" }).products.map((p) => Number(p.price.amount));
   expect(prices).toEqual(prices.toSorted((a, b) => a - b));
+});
+
+test("each image CDN gets its own resize parameter", () => {
+  expect(sized("https://images.unsplash.com/photo-1", 300)).toContain("?w=300");
+  expect(sized("https://cdn.shopify.com/a.jpg?v=1", 300)).toBe("https://cdn.shopify.com/a.jpg?v=1&width=300");
 });
 
 test("input parsing and money", () => {

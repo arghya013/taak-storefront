@@ -24,7 +24,7 @@ export function Purchase({ product }: { product: Product }) {
   return (
     <div className="product">
       <div>
-        <div className="alcove alcove-large"><ProductImage image={image} art={product.art} title={product.title} width={900} eager /></div>
+        <div className="alcove alcove-large"><ProductImage image={image} title={product.title} width={900} eager /></div>
         {product.images.length > 1 && (
           <div className="thumbs">
             {product.images.map((img, i) => (

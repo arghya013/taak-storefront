@@ -17,7 +17,7 @@ export default async function Home() {
           {featured.products.map((p) => (
             <li key={p.id}>
               <Link href={`/product/${p.handle}`} className="niche">
-                <ProductImage image={p.image} art={p.art} title={p.title} eager />
+                <ProductImage image={p.image} title={p.title} eager />
               </Link>
             </li>
           ))}

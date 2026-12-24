@@ -20,9 +20,15 @@ export function parseQuantity(value: unknown): number | null {
   return /^\d{1,2}$/.test(text) ? Number(text) : null;
 }
 
-/** Ask Shopify's image CDN for a resized copy. */
+/** Ask the image CDN (Shopify, or Unsplash for the demo photos) for a resized copy. */
 export function sized(url: string, width: number) {
   const u = new URL(url);
-  u.searchParams.set("width", String(width));
+  if (u.hostname === "images.unsplash.com") {
+    u.searchParams.set("w", String(width));
+    u.searchParams.set("q", "75");
+    u.searchParams.set("auto", "format");
+  } else {
+    u.searchParams.set("width", String(width));
+  }
   return u.toString();
 }

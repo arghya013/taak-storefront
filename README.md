@@ -68,9 +68,15 @@ Later pushes to `main` deploy after CI passes. Free services sleep after 15 minu
 ## Where things are
 
 - `app/` pages and cart actions
-- `components/` product grid, product form, cart lines, sample drawings
+- `components/` product grid, product form, cart lines, product photos
 - `lib/store.ts` chooses between Shopify (`lib/shopify.ts`) and demo data (`lib/demo.ts`)
 - `app/globals.css` colours, type and layout
 - `tests/` checks queries against Shopify's published schema, plus cart and pricing logic
+
+## Demo photos
+
+Free to use under the [Unsplash License](https://unsplash.com/license), and loaded from Unsplash:
+[Brass oil lamp](https://unsplash.com/photos/7tzPYzbCQtM), [Steel canister](https://unsplash.com/photos/T9qSu6HHg5U), [Enamel mug](https://unsplash.com/photos/53n9_7mMn9M), [Terracotta planter](https://unsplash.com/photos/nvo7jmzDDew), [Cotton cushion cover](https://unsplash.com/photos/zTY9OwAfOrg), [Seagrass basket](https://unsplash.com/photos/23AaleTpDz0), [Silent wall clock](https://unsplash.com/photos/L0xOtAnv94Y), [Copper kettle](https://unsplash.com/photos/4Rp6DxlDaCQ).
+They are stand-ins. Replace them with photos of your own products before selling anything.
 
 Orders, refunds, stock, discounts and customer emails are managed in Shopify admin.

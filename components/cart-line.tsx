@@ -12,7 +12,7 @@ export function CartLineRow({ line }: { line: CartLine }) {
   return (
     <li className="line" aria-busy={pending}>
       <Link href={`/product/${line.handle}`} className="alcove" tabIndex={-1} aria-hidden="true">
-        <ProductImage image={line.image} art={line.art} title={line.title} width={160} />
+        <ProductImage image={line.image} title={line.title} width={160} />
       </Link>
       <div>
         <Link href={`/product/${line.handle}`} className="line-title">{line.title}</Link>

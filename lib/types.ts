@@ -1,6 +1,10 @@
 export type Money = { amount: string; currencyCode: string };
-export type Image = { url: string; altText: string | null };
-export type ArtKind = "lamp" | "tiffin" | "mug" | "planter" | "cushion" | "basket" | "clock" | "bottle";
+export type Image = {
+  url: string;
+  altText: string | null;
+  /** Which part to keep when the photo is cropped, as a CSS object-position. Default: centre. */
+  focus?: string;
+};
 
 export type ProductCard = {
   id: string;
@@ -10,8 +14,6 @@ export type ProductCard = {
   price: Money;
   priceVaries: boolean;
   image: Image | null;
-  /** Demo products are drawn in code instead of using photos. */
-  art?: ArtKind;
 };
 
 export type Variant = {
@@ -41,7 +43,6 @@ export type CartLine = {
   variantTitle: string | null;
   total: Money;
   image: Image | null;
-  art?: ArtKind;
 };
 
 export type Cart = {

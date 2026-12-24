@@ -1,38 +1,50 @@
-import type { ArtKind, Cart, Collection, ListArgs, Product, ProductPage } from "./types";
+import type { Cart, Collection, Image, ListArgs, Product, ProductPage } from "./types";
 
 const inr = (n: number) => ({ amount: n.toFixed(2), currencyCode: "INR" });
 
 type Seed = {
-  handle: string; title: string; art: ArtKind; collection: string; description: string;
+  handle: string; title: string; collection: string; description: string; photo: Image;
   option?: string; variants: [name: string, price: number, available?: boolean][]; was?: number;
 };
 
+// Free photos from Unsplash. README.md links to each one.
+const photo = (id: string, altText: string, focus?: string): Image =>
+  ({ url: `https://images.unsplash.com/photo-${id}`, altText, focus });
+
 // Oldest first, so "newest" is this list reversed.
 const seeds: Seed[] = [
-  { handle: "brass-oil-lamp", title: "Brass oil lamp", art: "lamp", collection: "light",
-    description: "A solid brass lamp with a wide, steady base. It takes a cotton wick and any cooking oil, and burns for about four hours on one fill. Wipe with tamarind or lemon to bring the shine back.",
+  { handle: "brass-oil-lamp", title: "Brass oil lamp", collection: "light",
+    photo: photo("1775427528127-a66ce3bb2bcb", "Standing brass oil lamp with two wicks burning", "78% 50%"),
+    description: "A solid brass standing lamp with a shallow bowl for several wicks. It takes cotton wicks and any cooking oil. Wipe with tamarind or lemon to bring the shine back. Never leave it burning unattended.",
     option: "Size", variants: [["Small", 640], ["Large", 1150]] },
-  { handle: "steel-tiffin", title: "Three-tier tiffin", art: "tiffin", collection: "kitchen",
-    description: "Three stacked steel boxes held by a side clamp, so dal stays in its own tier. Dishwasher safe. Each tier holds 400 ml.",
-    variants: [["Default", 1290]], was: 1490 },
-  { handle: "stoneware-mug", title: "Stoneware mug", art: "mug", collection: "kitchen",
-    description: "A thick-walled mug that keeps chai hot while you finish the paper. Holds 300 ml. Safe in the microwave and dishwasher.",
-    option: "Glaze", variants: [["Indigo", 420], ["Marigold", 420], ["Rice white", 420, false]] },
-  { handle: "terracotta-planter", title: "Footed planter", art: "planter", collection: "living",
-    description: "An unglazed clay pot with a drainage hole and a saucer. The clay breathes, which suits tulsi, aloe and most herbs.",
+  { handle: "steel-canister", title: "Steel canister", collection: "kitchen",
+    photo: photo("1611934786075-ae0e7ca63dcf", "Brushed steel canister with a clip lid on a shelf", "47% 50%"),
+    description: "Brushed stainless steel with a clip-down lid that keeps tea, coffee or dal dry. Holds about 1 litre. Hand wash and dry straight away.",
+    variants: [["Default", 790]], was: 950 },
+  { handle: "enamel-mug", title: "Enamel mug", collection: "kitchen",
+    photo: photo("1530234827832-13cbf19d109f", "Dark blue enamel mug with white speckles", "22% 50%"),
+    description: "Speckled blue enamel over steel, light enough for a balcony or a campsite. The metal gets hot, so give the chai a minute. Not for the microwave.",
+    option: "Size", variants: [["300 ml", 420], ["450 ml", 520], ["600 ml", 620, false]] },
+  { handle: "terracotta-planter", title: "Terracotta planter", collection: "living",
+    photo: photo("1547516508-e910d368d995", "Snake plant in a plain terracotta pot", "92% 50%"),
+    description: "An unglazed clay pot with a drainage hole. The clay breathes, which suits tulsi, aloe and most herbs. The plant is not included.",
     option: "Size", variants: [["12 cm", 380], ["18 cm", 620]] },
-  { handle: "handloom-cushion", title: "Handloom cushion cover", art: "cushion", collection: "living",
-    description: "Heavy cotton woven on a pit loom, with a hidden zip. Fits a 45 cm pad, which is not included. Wash cold with similar colours.",
+  { handle: "cotton-cushion", title: "Cotton cushion cover", collection: "living",
+    photo: photo("1629949009765-40fc74c9ec21", "Plain white cushion on a grey sofa"),
+    description: "Plain white cotton with a hidden zip. Fits a 45 cm pad, which is not included. Wash with whites.",
     variants: [["Default", 890]] },
-  { handle: "jute-basket", title: "Jute basket", art: "basket", collection: "living",
-    description: "Braided jute with two stitched handles. Folds flat when empty. Good for blankets, onions or whatever collects by the door.",
+  { handle: "seagrass-basket", title: "Seagrass basket", collection: "living",
+    photo: photo("1586802005224-03286636cbca", "Woven belly basket with two plaited handles", "50% 75%"),
+    description: "Hand-woven seagrass with two plaited handles. Push the top down for a shallow basket or pull it up for a tall one. Good for blankets, onions or whatever collects by the door.",
     option: "Size", variants: [["Medium", 750], ["Large", 1050]] },
-  { handle: "wall-clock", title: "Silent wall clock", art: "clock", collection: "living",
+  { handle: "wall-clock", title: "Silent wall clock", collection: "living",
+    photo: photo("1563861826100-9cb868fdbe1c", "Round white wall clock with a black rim"),
     description: "A 28 cm clock with a sweeping second hand, so it never ticks. Runs on one AA battery, not included.",
     variants: [["Default", 1650, false]] },
-  { handle: "copper-bottle", title: "Copper water bottle", art: "bottle", collection: "kitchen",
-    description: "A seamless copper bottle with a screw lid and a food-safe seal. Holds 900 ml of water. Not for juice, milk or anything hot.",
-    variants: [["Default", 980]] },
+  { handle: "copper-kettle", title: "Copper kettle", collection: "kitchen",
+    photo: photo("1760472207168-ab3f7a8b20d6", "Old copper kettle with brass handles", "38% 50%"),
+    description: "A hammered copper kettle with brass handles and a long spout. Sold as a display piece, not for heating or drinking water.",
+    variants: [["Default", 2480]] },
 ];
 
 export const demoCollections: Collection[] = [
@@ -53,8 +65,8 @@ const products: (Product & { collection: string })[] = seeds.map((s) => {
   }));
   const prices = s.variants.map((v) => v[1]);
   return {
-    id: `demo-${s.handle}`, handle: s.handle, title: s.title, art: s.art, collection: s.collection,
-    description: s.description, image: null, images: [], variants,
+    id: `demo-${s.handle}`, handle: s.handle, title: s.title, collection: s.collection,
+    description: s.description, image: s.photo, images: [s.photo], variants,
     available: variants.some((v) => v.available),
     price: inr(Math.min(...prices)),
     priceVaries: new Set(prices).size > 1,
@@ -119,7 +131,7 @@ export function demoCart(lines: DemoLines): Cart {
     return [{
       id, quantity, title: found.product.title, handle: found.product.handle,
       variantTitle: found.variant.title === "Default Title" ? null : found.variant.title,
-      total: inr(total), image: null, art: found.product.art,
+      total: inr(total), image: found.product.image,
     }];
   });
   return {
