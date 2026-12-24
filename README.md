@@ -76,7 +76,7 @@ Later pushes to `main` deploy after CI passes. Free services sleep after 15 minu
 ## Demo photos
 
 Free to use under the [Unsplash License](https://unsplash.com/license), and loaded from Unsplash:
-[Brass oil lamp](https://unsplash.com/photos/7tzPYzbCQtM), [Steel canister](https://unsplash.com/photos/T9qSu6HHg5U), [Enamel mug](https://unsplash.com/photos/53n9_7mMn9M), [Terracotta planter](https://unsplash.com/photos/nvo7jmzDDew), [Cotton cushion cover](https://unsplash.com/photos/zTY9OwAfOrg), [Seagrass basket](https://unsplash.com/photos/23AaleTpDz0), [Silent wall clock](https://unsplash.com/photos/L0xOtAnv94Y), [Copper kettle](https://unsplash.com/photos/4Rp6DxlDaCQ).
-They are stand-ins. Replace them with photos of your own products before selling anything.
+[Brass oil lamp](https://unsplash.com/photos/7tzPYzbCQtM), [Steel canister](https://unsplash.com/photos/T9qSu6HHg5U), [Enamel mug](https://unsplash.com/photos/53n9_7mMn9M), [Terracotta planter](https://unsplash.com/photos/nvo7jmzDDew), Cotton cushion cover ([1](https://unsplash.com/photos/zTY9OwAfOrg), [2](https://unsplash.com/photos/rf3u4jac6go), [3](https://unsplash.com/photos/UC2M_SdOUUA)), [Seagrass basket](https://unsplash.com/photos/23AaleTpDz0), [Silent wall clock](https://unsplash.com/photos/L0xOtAnv94Y), [Copper kettle](https://unsplash.com/photos/4Rp6DxlDaCQ).
+The close-ups are cut from the same photos. They are stand-ins. Replace them with photos of your own products before selling anything.
 
 Orders, refunds, stock, discounts and customer emails are managed in Shopify admin.

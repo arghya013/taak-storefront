@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { getConfig } from "../lib/config";
-import { addDemoLine, demoCart, demoList, parseDemoLines, setDemoLine } from "../lib/demo";
+import { addDemoLine, demoCart, demoList, demoProduct, parseDemoLines, setDemoLine } from "../lib/demo";
 import { formatMoney, parseQuantity, sized } from "../lib/format";
 import { CartError, listProducts, mutateCart, toCart, type RawCart } from "../lib/shopify";
 
@@ -33,6 +33,13 @@ test("search and sort", () => {
   expect(demoList({ query: "copper" }).products.map((p) => p.handle)).toEqual(["copper-kettle"]);
   const prices = demoList({ sort: "price-asc" }).products.map((p) => Number(p.price.amount));
   expect(prices).toEqual(prices.toSorted((a, b) => a - b));
+});
+
+test("every demo product has several different photos", () => {
+  for (const { handle } of demoList({}).products) {
+    const urls = demoProduct(handle)!.images.map((img) => sized(img.url, 900));
+    expect(new Set(urls).size, handle).toBeGreaterThanOrEqual(3);
+  }
 });
 
 test("each image CDN gets its own resize parameter", () => {

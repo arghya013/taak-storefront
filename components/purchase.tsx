@@ -1,40 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useMemo, useState } from "react";
 import { addAction } from "@/app/actions";
 import { formatMoney } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { ProductImage } from "./art";
+import { Gallery } from "./gallery";
 
 export function Purchase({ product }: { product: Product }) {
   const first = product.variants.find((v) => v.available) ?? product.variants[0];
   const [chosen, setChosen] = useState<Record<string, string>>(
     Object.fromEntries(first?.options.map((o) => [o.name, o.value]) ?? []));
-  const [picked, setPicked] = useState<number | null>(null);
+  // Product photos first, then any variant photo that isn't already among them.
+  const photos = useMemo(() => {
+    const all = [...product.images, ...product.variants.flatMap((v) => v.image ?? [])];
+    return all.filter((img, i) => all.findIndex((other) => other.url === img.url) === i);
+  }, [product]);
   const [state, action, pending] = useActionState(addAction, null);
 
   const match = (choice: Record<string, string>) =>
     product.variants.find((v) => v.options.every((o) => choice[o.name] === o.value));
   const variant = match(chosen);
-  const image = (picked !== null ? product.images[picked] : variant?.image) ?? product.image;
   const was = variant?.compareAtPrice;
   const onSale = variant && was && Number(was.amount) > Number(variant.price.amount);
 
   return (
     <div className="product">
-      <div>
-        <div className="alcove alcove-large"><ProductImage image={image} title={product.title} width={900} eager /></div>
-        {product.images.length > 1 && (
-          <div className="thumbs">
-            {product.images.map((img, i) => (
-              <button key={img.url} type="button" onClick={() => setPicked(i)} aria-label={`Show photo ${i + 1}`} aria-pressed={picked === i}>
-                <ProductImage image={img} title="" width={100} />
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      <Gallery images={photos} title={product.title} show={variant?.image?.url} />
       <div className="product-info">
         <h1>{product.title}</h1>
         <p className="price">
@@ -58,7 +50,7 @@ export function Purchase({ product }: { product: Product }) {
                   return (
                     <label key={value} className={soldOut ? "choice sold-out" : "choice"}>
                       <input type="radio" name={`option-${option.name}`} value={value} checked={chosen[option.name] === value}
-                        onChange={() => { setChosen({ ...chosen, [option.name]: value }); setPicked(null); }} />
+                        onChange={() => setChosen({ ...chosen, [option.name]: value })} />
                       <span>{value}{soldOut && <span className="sr"> (sold out)</span>}</span>
                     </label>
                   );

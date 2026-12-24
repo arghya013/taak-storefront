@@ -62,8 +62,14 @@ input[type=search], input[type=number], select { border: 1px solid var(--muted);
 
 .product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
 .alcove-large { border-radius: var(--arch); aspect-ratio: 1 / 1.08; }
-.thumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-.thumbs button { width: 4rem; height: 4rem; padding: 0; border: 2px solid transparent; cursor: pointer; } .thumbs [aria-pressed=true] { border-color: var(--wall); }
+.slides { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; } .slides:focus-visible { outline-offset: -6px; }
+.slides li { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.gallery-nav { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1rem; }
+.gallery-nav > button { flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--muted); background: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.gallery-nav > button:hover { background: var(--pale); } .gallery-nav > button:disabled { opacity: .35; cursor: default; }
+.thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.thumbs button { width: 4rem; height: 4rem; padding: 0; border: 3px solid transparent; background: none; cursor: pointer; } .thumbs [aria-current=true] { border-color: var(--wall); }
 .product-info { display: grid; gap: 1.1rem; padding-top: clamp(0rem, 4vw, 3rem); }
 .price { font-size: 1.5rem; font-weight: 600; } .price s { color: var(--muted); font-weight: 400; margin-left: .7rem; }
 .description { max-width: 58ch; }
@@ -98,4 +104,4 @@ legend { font-weight: 600; margin-bottom: .4rem; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .line { grid-template-columns: 4.5rem 1fr auto; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
