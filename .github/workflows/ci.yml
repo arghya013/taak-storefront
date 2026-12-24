@@ -1,0 +1,27 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t shop .
+      - name: Start the container and check it answers
+        run: |
+          docker run -d --name shop -p 3000:3000 shop
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS localhost:3000/api/health
+          curl -fsS localhost:3000/shop | grep -q "Copper water bottle"

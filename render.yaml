@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: taak-storefront
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # deploy only after GitHub Actions passes
+    envVars:
+      - key: SHOPIFY_STORE_DOMAIN
+        sync: false
+      - key: SHOPIFY_STOREFRONT_PRIVATE_TOKEN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: STORE_NAME
+        value: Taak
+      - key: SHOPIFY_COUNTRY
+        value: IN
