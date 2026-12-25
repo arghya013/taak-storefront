@@ -6,31 +6,24 @@ pipeline {
   agent any
   options {
     timestamps()
-    timeout(time: 20, unit: 'MINUTES')
+    timeout(time: 30, unit: 'MINUTES')
     disableConcurrentBuilds()
     buildDiscarder(logRotator(numToKeepStr: '20'))
   }
   environment {
     IMAGE = "taak:${env.GIT_COMMIT}"
-    CHECK = "taak-check:${env.GIT_COMMIT}"
   }
   stages {
     stage('Version') {
       when { anyOf { branch 'release'; branch 'main' } }
       steps { powershell './pipeline/version.ps1' }
     }
-    stage('Build') {
-      steps {
-        bat 'docker build --target build -t %CHECK% .'
-        bat 'docker build -t %IMAGE% .'
-      }
+    // The code is built and tested inside Docker, so it sees none of this computer's files or keys. Only the finished shop is kept.
+    stage('Build and test') {
+      steps { bat 'docker build --progress plain --target check --output type=cacheonly .' }
     }
-    // The tests get no internet and none of this computer's files or keys.
-    stage('Test') {
-      steps {
-        bat 'docker run --rm --network none %CHECK% npm run typecheck'
-        bat 'docker run --rm --network none %CHECK% npm test'
-      }
+    stage('Make the container') {
+      steps { bat 'docker build --progress plain -t %IMAGE% .' }
     }
     stage('Start') {
       steps { powershell './pipeline/start.ps1' }
@@ -49,7 +42,7 @@ pipeline {
     }
   }
   post {
-    always { bat(returnStatus: true, script: 'docker rmi %CHECK% %IMAGE%') }
+    always { bat(returnStatus: true, script: 'docker rmi %IMAGE%') }
   }
 }
 
