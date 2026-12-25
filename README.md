@@ -54,7 +54,7 @@ webhooks, because a buyer can close the tab right after paying.
 | `release` | The next version, being tried out | `taak-storefront-test` on Render |
 | `main` | What customers see | `taak-storefront` on Render |
 
-GitHub Actions tests every push to these branches and every pull request. Jenkins on the owner's computer (`Jenkinsfile`, `pipeline/`) tests every branch too, and it alone tags versions and updates the shops.
+GitHub Actions tests every push to these branches and every pull request. Our own Jenkins on the owner's computer (`Jenkinsfile`, `pipeline/`) tests every branch too, and it alone tags versions and updates the shops.
 
 1. Merge a change into `development`.
 2. Raise the version there: `npm version minor --no-git-tag-version` for something new, `patch` for a repair.
