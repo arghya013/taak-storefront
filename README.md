@@ -46,13 +46,32 @@ How it works: `lib/razorpay.ts` creates the order on the server, the browser ope
 `app/checkout/actions.ts` verifies the signature before the order counts. A real shop also needs saved orders and
 webhooks, because a buyer can close the tab right after paying.
 
+## From change to live shop
+
+| Branch | What it is for | Where it runs |
+| --- | --- | --- |
+| `development` | Every change starts here, through a pull request | Your computer |
+| `release` | The next version, being tried out | `taak-storefront-test` on Render |
+| `main` | What customers see | `taak-storefront` on Render |
+
+GitHub Actions tests every push to these branches and every pull request. Jenkins on the owner's computer (`Jenkinsfile`, `pipeline/`) tests every branch too, and it alone tags versions and updates the shops.
+
+1. Merge a change into `development`.
+2. Raise the version there: `npm version minor --no-git-tag-version` for something new, `patch` for a repair.
+3. Open a pull request from `development` into `release`. After the merge, Jenkins updates the test shop. It stops if the version number was used before.
+4. Open a pull request from `release` into `main`. After the merge, Jenkins makes a tag such as `v1.1.0` and updates the live shop. It stops if the change did not come through `release`.
+
+Use merge commits, not squash, between these three branches. Jenkins only works while that computer is on; it catches up when it starts again.
+To undo a release, open the live shop in Render, choose an earlier deploy and press Rollback.
+
 ## Deploy free on Render
 
 1. Push this folder to a GitHub repository. The CI workflow tests the code, builds the Docker image and checks that it starts.
-2. In [Render](https://dashboard.render.com), choose New, then Blueprint, and pick the repository. It reads `render.yaml`.
-3. Enter the store domain and token when asked, or leave both blank for demo mode.
+2. In [Render](https://dashboard.render.com), choose New, then Blueprint, and pick the repository. It reads `render.yaml` and makes two shops: the live one and a test one.
+3. Enter the store domain and token when asked, or leave them blank for demo mode.
+4. For each shop, copy the **Deploy Hook** from its Settings page into Jenkins as a credential of the kind "Secret text", with the ID `render-live` or `render-test`. Anyone with this address can start an update, so keep it out of Git and chats.
 
-Later pushes to `main` deploy after CI passes. Free services sleep after 15 minutes without visits, and the next visit takes about a minute to load.
+Later merges deploy after Jenkins has tested them. Both shops share Render's 750 free hours a month. Free services sleep after 15 minutes without visits, and the next visit takes about a minute to load.
 
 ## Settings
 
