@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Cart" };
 export default async function CartPage() {
   const cart = await getCart();
   if (!cart?.lines.length) {
-    return <section className="section"><h1>Your cart is empty</h1><p><Link className="button" href="/shop">Shop all</Link></p></section>;
+    return <section className="section"><h1>Your cart is empty</h1><p>Pick something you like and it will wait here for you.</p><p><Link className="button" href="/shop">Shop all</Link></p></section>;
   }
   return (
     <section className="section">
