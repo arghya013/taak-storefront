@@ -56,7 +56,7 @@ webhooks, because a buyer can close the tab right after paying.
 
 GitHub Actions tests every push to any branch and every pull request. Our own Jenkins on the owner's computer (`Jenkinsfile`, `pipeline/`) tests every branch too, and it alone tags versions and updates the shops.
 
-1. Merge a change into `development`.
+1. Bring a change into `development`. SYNQRA sends a change there itself once a person has approved it.
 2. Raise the version there: `npm version minor --no-git-tag-version` for something new, `patch` for a repair.
 3. Open a pull request from `development` into `release`. After the merge, Jenkins updates the test shop. It stops if the version number was used before.
 4. Open a pull request from `release` into `main`. After the merge, Jenkins makes a tag such as `v1.1.0` and updates the live shop. It stops if the change did not come through `release`.

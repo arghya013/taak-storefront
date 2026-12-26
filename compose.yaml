@@ -5,4 +5,24 @@ services:
     env_file:
       - path: .env
         required: false
+    environment: # customer sign-in; the same names in .env win, and LOGIN_ISSUER= switches it off
+      LOGIN_ISSUER: ${LOGIN_ISSUER-http://localhost:8181/realms/taak}
+      LOGIN_CLIENT_ID: ${LOGIN_CLIENT_ID-taak-shop}
+      LOGIN_INTERNAL_URL: ${LOGIN_INTERNAL_URL-http://login:8080/realms/taak}
     restart: unless-stopped
+  # Keycloak, where customers sign in. Only this computer can reach it. Accounts are kept in the volume "accounts".
+  login:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev --import-realm # makes the realm if it is missing, and never changes it afterwards
+    environment:
+      KC_HOSTNAME: http://localhost:8181
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true" # the shop's container asks under another name
+    ports: ["127.0.0.1:8181:8080"]
+    volumes:
+      - accounts:/opt/keycloak/data
+      - ./login/realm.json:/opt/keycloak/data/import/realm.json:ro
+      - ./login/theme:/opt/keycloak/themes/taak:ro
+    mem_limit: 900m
+    restart: unless-stopped
+volumes:
+  accounts:

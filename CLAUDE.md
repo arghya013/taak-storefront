@@ -26,7 +26,7 @@ README.md has the full setup steps.
 
 ## Rules
 
-- Changes go into `development` by pull request, then `release`, then `main`. Never push to `main`. See "From change to live shop" in the README.
+- Changes go into `development`, then by pull request into `release`, then `main`. Never push to `main`. See "From change to live shop" in the README.
 - Never print, commit or ask for the contents of `.env`. The user fills it in.
 - Razorpay live keys are refused on purpose. Keep that check: the shop doesn't save orders.
 - The server sets the payment amount and verifies Razorpay's signature against its own order ID. Never trust the browser for either.

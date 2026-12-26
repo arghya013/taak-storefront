@@ -1,0 +1,34 @@
+/* Taak: a taak is a niche in a wall. The shop shows its products in them, and signing in is stepping into the big one. */
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-latin-400-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:400;src:url(../fonts/mukta-latin-400-normal.woff2)}
+@font-face{font-family:Mukta;font-weight:600;src:url(../fonts/mukta-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html{min-height:100%;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:.2em}
+.input,.button{font:inherit;width:100%;min-height:48px}
+.field{margin-bottom:16px}
+.label{display:inline-block;margin-bottom:5px;font-size:15px}
+.required{display:none}
+.password{position:relative} .password .input{padding-right:52px}
+.reveal{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.eye{width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313233b' stroke-width='2'%3E%3Cpath d='M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/contain no-repeat} .eye.off{opacity:.45}
+.options:not(:has(input,a)){display:none}
+.button{border:0;cursor:pointer} .button:disabled{opacity:.6;cursor:progress}
+.problem{display:block;margin-top:6px;font-weight:600}
+.problem:empty{display:none}
+.alert{padding:12px 14px;margin-bottom:16px}
+@media (prefers-reduced-motion:no-preference){.button{transition:background .15s}}
+body{min-height:100vh;font:400 17px/1.5 Mukta,system-ui,sans-serif;color:#fff;display:flex;justify-content:center;align-items:flex-end;padding:28px 16px 72px;background:linear-gradient(#f4f8f9,#f4f8f9) bottom/100% 72px no-repeat,url(../img/wall.svg) center bottom/1800px 900px no-repeat,#2b5c9e}
+:focus-visible{outline:3px solid #f2a922;outline-offset:3px}
+.card{width:min(460px,100%);min-height:min(760px,calc(100vh - 100px));display:flex;flex-direction:column;justify-content:flex-end;background:url(../img/lamp.svg) center 40px/112px 140px no-repeat,radial-gradient(circle 190px at 50% 105px,#3a5f94,#1b3f73);border-radius:230px 230px 0 0;box-shadow:inset 16px 14px 0 #14325e;padding:200px 58px 34px 66px}
+#kc-header{display:none}
+h1{font:400 40px/1.08 Rozha,Georgia,serif;text-align:center;margin-bottom:18px}
+.subtitle{text-align:center;margin-bottom:4px} .subtitle .required{display:none}
+.input{background:#fff;color:#13233b;border:0;border-radius:0;padding:9px 12px}
+.input[aria-invalid=true]{box-shadow:inset 0 -4px 0 #a3271b}
+.problem{color:#ffd99a} .alert{background:#fff;color:#13233b}
+.button{background:#f2a922;color:#13233b;font-weight:600;margin-top:6px} .button:hover{background:#ffc34d}
+#kc-info,#kc-form-options{text-align:center;margin-top:16px} #kc-info a,#kc-form-options a{color:#ffd36b;font-weight:600}
+#kc-registration{margin-top:4px}
+.field:has(>#kc-form-buttons){display:flex;flex-direction:column} .field>#kc-form-options{order:2}
+@media (max-width:560px){body{padding:20px 12px 40px;background-size:100% 40px,1800px 900px,auto}.card{min-height:calc(100vh - 60px);padding:190px 26px 26px 38px;box-shadow:inset 12px 10px 0 #14325e}h1{font-size:34px}}
