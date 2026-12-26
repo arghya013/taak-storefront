@@ -1,6 +1,6 @@
 name: CI
 on:
-  push: { branches: [development, release, main] }
+  push:
   pull_request:
 permissions:
   contents: read
