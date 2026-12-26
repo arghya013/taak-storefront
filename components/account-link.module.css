@@ -1,0 +1,8 @@
+.link {
+  padding: .55rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.link:hover {
+  text-decoration: underline;
+}

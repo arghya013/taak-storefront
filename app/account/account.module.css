@@ -1,0 +1,9 @@
+.account {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 6rem;
+}
+.account p,
+.account form {
+  margin-top: 1.25rem;
+}

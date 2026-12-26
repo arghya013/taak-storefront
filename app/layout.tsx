@@ -6,6 +6,7 @@ import "@fontsource/mukta/latin-600.css";
 import "./globals.css";
 import { getConfig } from "@/lib/config";
 import { getCart, listCollections } from "@/lib/store";
+import { AccountLink } from "@/components/account-link";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <form action="/shop" role="search">
             <input type="search" name="q" aria-label="Search products" placeholder="Search" />
           </form>
+          <AccountLink />
           <Link href="/cart" className="cart-link">Cart <span>{cart?.quantity ?? 0}<span className="sr"> items</span></span></Link>
         </header>
         <main id="main">{children}</main>
